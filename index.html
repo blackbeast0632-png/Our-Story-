@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #100b20;
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: radial-gradient(
+    circle, #47205e, #190f30, #080713
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.heart {
+  font-size: 75px;
+  animation: heartbeat 1.5s infinite;
+  margin-bottom: 30px;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+h1 {
+  font-size: 38px;
+  letter-spacing: 5px;
+  color: #ffc9ec;
+  text-shadow: 0 0 20px #e58aff;
+}
+
+h2 {
+  margin-top: 25px;
+  color: #e7b5ff;
+  letter-spacing: 3px;
+  font-size: 22px;
+}
+
+.subtitle {
+  margin-top: 18px;
+  color: #d5c5e9;
+  font-style: italic;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 40px;
+  padding: 15px 32px;
+  border: 1px solid #f6b9ff;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(90deg, #853c9c, #c04e91);
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #a64cba;
+}
+
+.story {
+  min-height: 100vh;
+  padding: 100px 25px;
+  background: linear-gradient(#160d29, #351b48);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.story p {
+  margin-top: 25px;
+  line-height: 2;
+  color: #e5d7ed;
+  font-size: 18px;
+}
+
+.stars {
+  position: absolute;
+  color: #ffe8ff;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+footer {
+  padding: 25px;
+  color: #c9a6d9;
+}
+</style>
+</head>
+
+<body>
+
+<section class="intro">
+
+<div class="stars" style="top:15%;left:15%">✦</div>
+<div class="stars" style="top:25%;right:15%">✧</div>
+<div class="stars" style="bottom:20%;left:20%">✦</div>
+<div class="stars" style="bottom:30%;right:20%">✧</div>
+
+<div class="heart">❤️</div>
+
+<h1>OUR STORY</h1>
+
+<h2>CHAPTER 01</h2>
+
+<p class="subtitle">The Painful Memories</p>
+
+<button onclick="beginStory()">
+TAP TO BEGIN ❤️
+</button>
+
+</section>
+
+<section class="story" id="chapter">
+
+<h1>THE PAINFUL MEMORIES</h1>
+
+<p>
+Every story has beautiful moments,<br>
+unexpected turns and unforgettable memories.<br><br>
+This is where our story begins...
+</p>
+
+<h2>❤️</h2>
+
+</section>
+
+<footer>
+Made with love ❤️
+</footer>
+
+<script>
+function beginStory() {
+  document.getElementById("chapter").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
