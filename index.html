@@ -21,146 +21,306 @@ body {
   overflow-x: hidden;
 }
 
-.intro {
+.screen {
   min-height: 100vh;
-  display: flex;
+  display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 25px;
-  background: radial-gradient(
-    circle, #47205e, #190f30, #080713
-  );
-  position: relative;
-  overflow: hidden;
+  background: radial-gradient(circle, #47205e, #190f30, #080713);
 }
 
-.heart {
-  font-size: 75px;
-  animation: heartbeat 1.5s infinite;
-  margin-bottom: 30px;
-}
-
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.2); }
+.screen.active {
+  display: flex;
 }
 
 h1 {
-  font-size: 38px;
-  letter-spacing: 5px;
   color: #ffc9ec;
+  font-size: 30px;
+  letter-spacing: 3px;
   text-shadow: 0 0 20px #e58aff;
+  margin-bottom: 22px;
 }
 
 h2 {
-  margin-top: 25px;
   color: #e7b5ff;
-  letter-spacing: 3px;
-  font-size: 22px;
+  margin: 15px 0;
 }
 
-.subtitle {
-  margin-top: 18px;
-  color: #d5c5e9;
-  font-style: italic;
-  font-size: 16px;
+p {
+  color: #e5d7ed;
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 15px 0;
+}
+
+.heart {
+  font-size: 65px;
+  animation: heartbeat 1.5s infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
 }
 
 button {
-  margin-top: 40px;
-  padding: 15px 32px;
+  margin-top: 25px;
+  padding: 15px 30px;
   border: 1px solid #f6b9ff;
   border-radius: 30px;
   color: white;
-  background: linear-gradient(90deg, #853c9c, #c04e91);
+  background: linear-gradient(90deg,#8546a8,#bd62b9);
   font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
   box-shadow: 0 0 20px #a64cba;
 }
 
-.story {
-  min-height: 100vh;
-  padding: 100px 25px;
-  background: linear-gradient(#160d29, #351b48);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+button:disabled {
+  opacity: .5;
 }
 
-.story p {
-  margin-top: 25px;
-  line-height: 2;
-  color: #e5d7ed;
-  font-size: 18px;
+video, .slide-image {
+  width: 100%;
+  max-width: 850px;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 0 25px #a64cba;
 }
 
-.stars {
-  position: absolute;
-  color: #ffe8ff;
-  animation: twinkle 2s infinite alternate;
+.subtitle {
+  color: #d5c5e9;
+  font-style: italic;
 }
 
-@keyframes twinkle {
-  from { opacity: 0.2; }
-  to { opacity: 1; }
+.progress {
+  color: #e7b5ff;
+  margin-bottom: 18px;
+  font-size: 14px;
 }
 
 footer {
-  padding: 25px;
   color: #c9a6d9;
+  padding: 20px;
 }
 </style>
 </head>
 
 <body>
 
-<section class="intro">
+<!-- INTRO VIDEO -->
+<section class="screen active" id="intro">
 
-<div class="stars" style="top:15%;left:15%">✦</div>
-<div class="stars" style="top:25%;right:15%">✧</div>
-<div class="stars" style="bottom:20%;left:20%">✦</div>
-<div class="stars" style="bottom:30%;right:20%">✧</div>
+  <div class="heart">❤️</div>
+  <h1>OUR STORY</h1>
+  <h2>CHAPTER 01</h2>
+  <p class="subtitle">A story written with love...</p>
 
-<div class="heart">❤️</div>
+  <video id="introVideo"
+    controls
+    autoplay
+    muted
+    playsinline>
+    <source src="Animating_love_story_intro_e1df7c56.mp4"
+      type="video/mp4">
+  </video>
 
-<h1>OUR STORY</h1>
+  <p id="introMessage">Our story begins here ❤️</p>
 
-<h2>CHAPTER 01</h2>
-
-<p class="subtitle">The Painful Memories</p>
-
-<button onclick="beginStory()">
-TAP TO BEGIN ❤️
-</button>
-
-</section>
-
-<section class="story" id="chapter">
-
-<h1>THE PAINFUL MEMORIES</h1>
-
-<p>
-Every story has beautiful moments,<br>
-unexpected turns and unforgettable memories.<br><br>
-This is where our story begins...
-</p>
-
-<h2>❤️</h2>
+  <button id="beginBtn" style="display:none"
+    onclick="beginStory()">
+    TAP TO BEGIN ❤️
+  </button>
 
 </section>
 
-<footer>
-Made with love ❤️
-</footer>
+<!-- SLIDES AND ANIMATIONS -->
+<section class="screen" id="chapter">
+
+  <div class="progress" id="progress"></div>
+
+  <h1 id="slideTitle">OUR MEMORIES ❤️</h1>
+
+  <img id="slideImage" class="slide-image"
+    src="" alt="Our Story Slide">
+
+  <p id="slideMessage">
+    Every picture holds a beautiful memory...
+  </p>
+
+  <button id="playBtn" onclick="playAnimation()">
+    PLAY ANIMATION ❤️
+  </button>
+
+  <video id="animationVideo"
+    controls
+    playsinline
+    style="display:none">
+  </video>
+
+  <button id="nextBtn"
+    onclick="nextSlide()"
+    style="display:none">
+    NEXT MEMORY ❤️
+  </button>
+
+</section>
+
+<!-- ENDING SCREEN -->
+<section class="screen" id="ending">
+
+  <div class="heart">❤️</div>
+
+  <h1>OUR STORY CONTINUES...</h1>
+
+  <p>
+    Distance may separate us,<br>
+    but our memories keep us together.
+    <br><br>
+    This is only the beginning...
+  </p>
+
+  <h2>Always Yours ❤️</h2>
+
+  <footer>Made with love ❤️</footer>
+
+</section>
 
 <script>
+
+const slides = [
+  {
+    image: "slide 1.png",
+    animation: "slide 1 animation.mp4"
+  },
+  {
+    image: "slide 2.png",
+    animation: "slide 2 animation.mp4"
+  },
+  {
+    image: "slide 3.png",
+    animation: "slide 3 animation.mp4"
+  },
+  {
+    image: "slide 4.png",
+    animation: "slide 4 animation.mp4"
+  },
+  {
+    image: "slide 5.png",
+    animation: "slide 5 animation.mp4"
+  },
+  {
+    image: "slide 6.png",
+    animation: "slide 6 animation.mp4"
+  }
+];
+
+let currentSlide = 0;
+
+const introVideo = document.getElementById("introVideo");
+const beginBtn = document.getElementById("beginBtn");
+const slideImage = document.getElementById("slideImage");
+const animationVideo = document.getElementById("animationVideo");
+const playBtn = document.getElementById("playBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+}
+
+// INTRO VIDEO ENDS
+introVideo.addEventListener("ended", () => {
+  beginBtn.style.display = "inline-block";
+  document.getElementById("introMessage").textContent =
+    "Ready to begin our story? ❤️";
+});
+
 function beginStory() {
-  document.getElementById("chapter").scrollIntoView({
-    behavior: "smooth"
+  introVideo.pause();
+  showScreen("chapter");
+  loadSlide();
+}
+
+// LOAD EACH SLIDE
+function loadSlide() {
+
+  const slide = slides[currentSlide];
+
+  document.getElementById("progress").textContent =
+    "MEMORY " + (currentSlide + 1) + " / " + slides.length;
+
+  document.getElementById("slideTitle").textContent =
+    "OUR MEMORY " + (currentSlide + 1) + " ❤️";
+
+  slideImage.src = encodeURI(slide.image);
+
+  slideImage.style.display = "block";
+  animationVideo.style.display = "none";
+
+  animationVideo.pause();
+  animationVideo.removeAttribute("src");
+  animationVideo.load();
+
+  playBtn.style.display = "inline-block";
+  nextBtn.style.display = "none";
+
+  document.getElementById("slideMessage").style.display = "block";
+}
+
+// PLAY CURRENT ANIMATION
+function playAnimation() {
+
+  const slide = slides[currentSlide];
+
+  slideImage.style.display = "none";
+
+  animationVideo.src = encodeURI(slide.animation);
+  animationVideo.style.display = "block";
+
+  playBtn.style.display = "none";
+
+  animationVideo.load();
+
+  animationVideo.play().catch(() => {
+    animationVideo.controls = true;
+    document.getElementById("slideMessage").textContent =
+      "Tap the play button to watch your memory ❤️";
   });
 }
+
+// AFTER ANIMATION ENDS
+animationVideo.addEventListener("ended", () => {
+
+  animationVideo.style.display = "none";
+  playBtn.style.display = "none";
+  nextBtn.style.display = "inline-block";
+
+  if (currentSlide === slides.length - 1) {
+    nextBtn.textContent = "OUR STORY CONTINUES ❤️";
+  } else {
+    nextBtn.textContent = "NEXT MEMORY ❤️";
+  }
+});
+
+// NEXT SLIDE
+function nextSlide() {
+
+  currentSlide++;
+
+  if (currentSlide < slides.length) {
+    loadSlide();
+  } else {
+    showScreen("ending");
+  }
+}
+
 </script>
 
 </body>
