@@ -1,327 +1,221 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Story ❤️</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #100b20;
-  color: white;
-  font-family: Georgia, serif;
-  text-align: center;
-  overflow-x: hidden;
-}
-
-.screen {
-  min-height: 100vh;
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
-  background: radial-gradient(circle, #47205e, #190f30, #080713);
-}
-
-.screen.active {
-  display: flex;
-}
-
-h1 {
-  color: #ffc9ec;
-  font-size: 30px;
-  letter-spacing: 3px;
-  text-shadow: 0 0 20px #e58aff;
-  margin-bottom: 22px;
-}
-
-h2 {
-  color: #e7b5ff;
-  margin: 15px 0;
-}
-
-p {
-  color: #e5d7ed;
-  font-size: 17px;
-  line-height: 1.8;
-  margin: 15px 0;
-}
-
-.heart {
-  font-size: 65px;
-  animation: heartbeat 1.5s infinite;
-  margin-bottom: 20px;
-}
-
-@keyframes heartbeat {
-  50% { transform: scale(1.2); }
-}
-
-button {
-  margin-top: 25px;
-  padding: 15px 30px;
-  border: 1px solid #f6b9ff;
-  border-radius: 30px;
-  color: white;
-  background: linear-gradient(90deg,#8546a8,#bd62b9);
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 0 20px #a64cba;
-}
-
-button:disabled {
-  opacity: .5;
-}
-
-video, .slide-image {
-  width: 100%;
-  max-width: 850px;
-  max-height: 65vh;
-  object-fit: contain;
-  border-radius: 14px;
-  box-shadow: 0 0 25px #a64cba;
-}
-
-.subtitle {
-  color: #d5c5e9;
-  font-style: italic;
-}
-
-.progress {
-  color: #e7b5ff;
-  margin-bottom: 18px;
-  font-size: 14px;
-}
-
-footer {
-  color: #c9a6d9;
-  padding: 20px;
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#100b20;color:#fff;font-family:Georgia,serif;text-align:center;overflow-x:hidden}
+.screen{min-height:100vh;display:none;flex-direction:column;justify-content:center;align-items:center;padding:25px;background:radial-gradient(circle,#47205e,#190f30,#080713)}
+.screen.active{display:flex}
+h1{color:#ffc9ec;font-size:clamp(25px,6vw,34px);letter-spacing:2px;text-shadow:0 0 20px #e58aff;margin-bottom:18px}
+h2{color:#e7b5ff;margin:12px 0}
+p{color:#e5d7ed;font-size:17px;line-height:1.8;margin:13px 0;max-width:850px}
+.heart{font-size:65px;animation:heartbeat 1.5s infinite;margin-bottom:18px}
+@keyframes heartbeat{50%{transform:scale(1.2)}}
+button{margin:12px 6px;padding:14px 25px;border:1px solid #f6b9ff;border-radius:30px;color:#fff;background:linear-gradient(90deg,#8546a8,#bd62b9);font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 0 20px #a64cba}
+button:disabled{opacity:.5}
+video,.slide-image{width:100%;max-width:850px;max-height:62vh;object-fit:contain;border-radius:14px;box-shadow:0 0 25px #a64cba}
+.subtitle{color:#d5c5e9;font-style:italic}
+.progress{color:#e7b5ff;margin-bottom:18px;font-size:14px}
+footer{color:#c9a6d9;padding:18px}
+.chapter-card{width:min(100%,520px);padding:22px;margin:10px 0;border:1px solid #c98be8;border-radius:20px;background:#ffffff0c;box-shadow:0 0 18px #a64cba}
+.chapter-card p{font-size:15px}
+.status{font-size:14px;color:#ffd9ef;min-height:24px}
+.small-btn{font-size:14px;padding:11px 19px}
 </style>
 </head>
-
 <body>
 
-<!-- INTRO VIDEO -->
-<section class="screen active" id="intro">
-
+<!-- CHAPTER SELECTION -->
+<section class="screen active" id="home">
   <div class="heart">❤️</div>
   <h1>OUR STORY</h1>
-  <h2>CHAPTER 01</h2>
-  <p class="subtitle">A story written with love...</p>
-
-  <video id="introVideo"
-    controls
-    autoplay
-    muted
-    playsinline>
-    <source src="Animating_love_story_intro_e1df7c56.mp4"
-      type="video/mp4">
-  </video>
-
-  <p id="introMessage">Our story begins here ❤️</p>
-
-  <button id="beginBtn" style="display:none"
-    onclick="beginStory()">
-    TAP TO BEGIN ❤️
-  </button>
-
-</section>
-
-<!-- SLIDES AND ANIMATIONS -->
-<section class="screen" id="chapter">
-
-  <div class="progress" id="progress"></div>
-
-  <h1 id="slideTitle">OUR MEMORIES ❤️</h1>
-
-  <img id="slideImage" class="slide-image"
-    src="" alt="Our Story Slide">
-
-  <p id="slideMessage">
-    Every picture holds a beautiful memory...
-  </p>
-
-  <button id="playBtn" onclick="playAnimation()">
-    PLAY ANIMATION ❤️
-  </button>
-
-  <video id="animationVideo"
-    controls
-    playsinline
-    style="display:none">
-  </video>
-
-  <button id="nextBtn"
-    onclick="nextSlide()"
-    style="display:none">
-    NEXT MEMORY ❤️
-  </button>
-
-</section>
-
-<!-- ENDING SCREEN -->
-<section class="screen" id="ending">
-
-  <div class="heart">❤️</div>
-
-  <h1>OUR STORY CONTINUES...</h1>
-
-  <p>
-    Distance may separate us,<br>
-    but our memories keep us together.
-    <br><br>
-    This is only the beginning...
-  </p>
-
-  <h2>Always Yours ❤️</h2>
-
+  <p class="subtitle">Every chapter holds a memory...</p>
+  <div class="chapter-card">
+    <h2>CHAPTER 01</h2>
+    <p>Our first collection of memories ❤️</p>
+    <button onclick="openChapter(0)">OPEN CHAPTER 01</button>
+  </div>
+  <div class="chapter-card">
+    <h2>CHAPTER 02</h2>
+    <p>Another beautiful chapter of our story ✨</p>
+    <button onclick="openChapter(1)">OPEN CHAPTER 02</button>
+  </div>
   <footer>Made with love ❤️</footer>
+</section>
 
+<!-- INTRO -->
+<section class="screen" id="intro">
+  <div class="heart">❤️</div>
+  <h1>OUR STORY</h1>
+  <h2 id="chapterHeading">CHAPTER 01</h2>
+  <p class="subtitle">A story written with love...</p>
+  <video id="introVideo" controls autoplay muted playsinline>
+    <source id="introSource" src="" type="video/mp4">
+  </video>
+  <p id="introMessage">Our story begins here ❤️</p>
+  <p class="status" id="introStatus"></p>
+  <button id="beginBtn" style="display:none" onclick="beginStory()">TAP TO BEGIN ❤️</button>
+  <button class="small-btn" onclick="backHome()">BACK TO CHAPTERS</button>
+</section>
+
+<!-- SLIDES -->
+<section class="screen" id="chapter">
+  <div class="progress" id="progress"></div>
+  <h1 id="slideTitle">OUR MEMORIES ❤️</h1>
+  <img id="slideImage" class="slide-image" src="" alt="Our Story Slide">
+  <p id="slideMessage">Every picture holds a beautiful memory...</p>
+  <p class="status" id="slideStatus"></p>
+  <button id="playBtn" onclick="playAnimation()">PLAY ANIMATION ❤️</button>
+  <video id="animationVideo" controls playsinline style="display:none"></video>
+  <button id="nextBtn" onclick="nextSlide()" style="display:none">NEXT MEMORY ❤️</button>
+  <button class="small-btn" onclick="backHome()">BACK TO CHAPTERS</button>
+</section>
+
+<!-- ENDING -->
+<section class="screen" id="ending">
+  <div class="heart">❤️</div>
+  <h1>OUR STORY CONTINUES...</h1>
+  <p>Distance may separate us,<br>but our memories keep us together.<br><br>This is only the beginning...</p>
+  <h2>Always Yours ❤️</h2>
+  <footer>Made with love ❤️</footer>
+  <button onclick="backHome()">CHOOSE ANOTHER CHAPTER ❤️</button>
 </section>
 
 <script>
-
-const slides = [
+const chapters = [
   {
-    image: "slide 1.png",
-    animation: "slide 1 animation.mp4"
+    heading: "CHAPTER 01",
+    intro: "Animating_love_story_intro_e1df7c56.mp4",
+    slides: [
+      {image:"slide 1.png", animation:"slide 1 animation.mp4"},
+      {image:"slide 2.png", animation:"slide 2 animation.mp4"},
+      {image:"slide 3.png", animation:"slide 3 animation.mp4"},
+      {image:"slide 4.png", animation:"slide 4 animation.mp4"},
+      {image:"slide 5.png", animation:"slide 5 animation.mp4"},
+      {image:"slide 6.png", animation:"slide 6 animation.mp4"}
+    ]
   },
   {
-    image: "slide 2.png",
-    animation: "slide 2 animation.mp4"
-  },
-  {
-    image: "slide 3.png",
-    animation: "slide 3 animation.mp4"
-  },
-  {
-    image: "slide 4.png",
-    animation: "slide 4 animation.mp4"
-  },
-  {
-    image: "slide 5.png",
-    animation: "slide 5 animation.mp4"
-  },
-  {
-    image: "slide 6.png",
-    animation: "slide 6 animation.mp4"
+    heading: "CHAPTER 02",
+    intro: "chapter 2 intro.mp4",
+    slides: [
+      {image:"slide 1 chap 2.png", animation:"slide 1 animation chap 2.mp4"},
+      {image:"slide 2 chap 2.png", animation:"slide 2 animation chap 2.mp4"},
+      {image:"slide 3 cha 2.png", animation:"slide 3 animation chap 2.mp4"},
+      {image:"slide 4 chap 2.png", animation:"slide 4 animation chap 2.mp4"},
+      {image:"slide 5 chap 2.png", animation:"slide 5 animation chap 2.mp4"},
+      {image:"slide 6 chap 2.png", animation:"slide 6 animation chap 2.mp4"}
+    ]
   }
 ];
 
+let activeChapter = 0;
 let currentSlide = 0;
 
 const introVideo = document.getElementById("introVideo");
+const introSource = document.getElementById("introSource");
 const beginBtn = document.getElementById("beginBtn");
 const slideImage = document.getElementById("slideImage");
 const animationVideo = document.getElementById("animationVideo");
 const playBtn = document.getElementById("playBtn");
 const nextBtn = document.getElementById("nextBtn");
+const slideStatus = document.getElementById("slideStatus");
 
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.remove("active");
-  });
-
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
-
-// INTRO VIDEO ENDS
-introVideo.addEventListener("ended", () => {
+function backHome(){
+  introVideo.pause();
+  animationVideo.pause();
+  showScreen("home");
+}
+function openChapter(index){
+  activeChapter = index;
+  currentSlide = 0;
+  const chapter = chapters[activeChapter];
+  document.getElementById("chapterHeading").textContent = chapter.heading;
+  introSource.src = encodeURI(chapter.intro);
+  introVideo.load();
+  beginBtn.style.display = "none";
+  document.getElementById("introMessage").textContent = "Our story begins here ❤️";
+  document.getElementById("introStatus").textContent = "";
+  showScreen("intro");
+  introVideo.play().catch(()=>{
+    document.getElementById("introStatus").textContent = "Tap the video play button to start ❤️";
+    beginBtn.style.display = "inline-block";
+  });
+}
+introVideo.addEventListener("ended",()=>{
   beginBtn.style.display = "inline-block";
-  document.getElementById("introMessage").textContent =
-    "Ready to begin our story? ❤️";
+  document.getElementById("introMessage").textContent = "Ready to begin our story? ❤️";
 });
-
-function beginStory() {
+introVideo.addEventListener("error",()=>{
+  document.getElementById("introStatus").textContent = "Intro video not found. Check the exact file name in GitHub.";
+  beginBtn.style.display = "inline-block";
+});
+function beginStory(){
   introVideo.pause();
   showScreen("chapter");
   loadSlide();
 }
-
-// LOAD EACH SLIDE
-function loadSlide() {
-
+function loadSlide(){
+  const slides = chapters[activeChapter].slides;
   const slide = slides[currentSlide];
-
   document.getElementById("progress").textContent =
-    "MEMORY " + (currentSlide + 1) + " / " + slides.length;
-
+    chapters[activeChapter].heading + " • MEMORY " + (currentSlide+1) + " / " + slides.length;
   document.getElementById("slideTitle").textContent =
-    "OUR MEMORY " + (currentSlide + 1) + " ❤️";
-
+    "OUR MEMORY " + (currentSlide+1) + " ❤️";
   slideImage.src = encodeURI(slide.image);
-
   slideImage.style.display = "block";
-  animationVideo.style.display = "none";
-
   animationVideo.pause();
   animationVideo.removeAttribute("src");
   animationVideo.load();
-
+  animationVideo.style.display = "none";
   playBtn.style.display = "inline-block";
   nextBtn.style.display = "none";
-
   document.getElementById("slideMessage").style.display = "block";
+  slideStatus.textContent = "";
+  slideImage.onerror = ()=>{
+    slideStatus.textContent = "Image not found: " + slide.image + " — check the exact GitHub file name.";
+  };
 }
-
-// PLAY CURRENT ANIMATION
-function playAnimation() {
-
-  const slide = slides[currentSlide];
-
+function playAnimation(){
+  const slide = chapters[activeChapter].slides[currentSlide];
   slideImage.style.display = "none";
-
   animationVideo.src = encodeURI(slide.animation);
   animationVideo.style.display = "block";
-
   playBtn.style.display = "none";
-
+  slideStatus.textContent = "";
   animationVideo.load();
-
-  animationVideo.play().catch(() => {
+  animationVideo.play().catch(()=>{
     animationVideo.controls = true;
-    document.getElementById("slideMessage").textContent =
-      "Tap the play button to watch your memory ❤️";
+    slideStatus.textContent = "Animation could not autoplay. Press play on the video, or check its file name.";
+    nextBtn.style.display = "inline-block";
   });
 }
-
-// AFTER ANIMATION ENDS
-animationVideo.addEventListener("ended", () => {
-
+animationVideo.addEventListener("error",()=>{
+  slideStatus.textContent = "Animation file could not be loaded. Check the exact GitHub file name.";
+  nextBtn.style.display = "inline-block";
+});
+animationVideo.addEventListener("ended",()=>{
   animationVideo.style.display = "none";
   playBtn.style.display = "none";
   nextBtn.style.display = "inline-block";
-
-  if (currentSlide === slides.length - 1) {
-    nextBtn.textContent = "OUR STORY CONTINUES ❤️";
-  } else {
-    nextBtn.textContent = "NEXT MEMORY ❤️";
-  }
+  nextBtn.textContent = currentSlide === chapters[activeChapter].slides.length-1
+    ? "FINISH CHAPTER ❤️" : "NEXT MEMORY ❤️";
 });
-
-// NEXT SLIDE
-function nextSlide() {
-
+function nextSlide(){
   currentSlide++;
-
-  if (currentSlide < slides.length) {
+  if(currentSlide < chapters[activeChapter].slides.length){
     loadSlide();
-  } else {
+  }else{
     showScreen("ending");
   }
 }
-
 </script>
-
 </body>
 </html>
